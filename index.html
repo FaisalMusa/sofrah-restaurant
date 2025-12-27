@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sofrah | Modern Dining</title>
+    <style>
+        /* CSS: Minimalist & Elegant */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; background-color: #f9f9f9; color: #333; }
+        nav { background: #1a1a1a; color: white; padding: 1rem; text-align: center; }
+        .hero { height: 60vh; background: #222; color: white; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 0; letter-spacing: 5px; }
+        .container { max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
+        .booking-form { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+        input, select { width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        button { background: #c5a059; color: white; border: none; padding: 1rem 2rem; width: 100%; font-size: 1.1rem; cursor: pointer; transition: 0.3s; }
+        button:hover { background: #a68442; }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <h2>SOFRAH</h2>
+    </nav>
+
+    <section class="hero">
+        <h1>SOFRAH</h1>
+        <p>Experience the Art of Modern Gastronomy</p>
+    </section>
+
+    <div class="container">
+        <div class="booking-form">
+            <h3>Book a Table</h3>
+            <div class="form-group">
+                <label>Name</label>
+                <input type="text" id="name" placeholder="Enter your name">
+            </div>
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" id="date">
+            </div>
+            <div class="form-group">
+                <label>Guests</label>
+                <select id="guests">
+                    <option value="2">2 People</option>
+                    <option value="4">4 People</option>
+                    <option value="6">6+ People</option>
+                </select>
+            </div>
+            <button onclick="sendBooking()">Confirm via WhatsApp</button>
+        </div>
+    </div>
+
+    <script>
+        /* JS: The Professional Redirect */
+        function sendBooking() {
+            const name = document.getElementById('name').value;
+            const date = document.getElementById('date').value;
+            const guests = document.getElementById('guests').value;
+            
+            // Your phone number (International format, no + or 00)
+            const myNumber = "234XXXXXXXXXX"; // REPLACEME: Put your number here!
+            
+            const message = `Hello Sofrah! I would like to book a table.%0A%0A*Name:* ${name}%0A*Date:* ${date}%0A*Guests:* ${guests}`;
+            
+            const whatsappURL = `https://wa.me/${+2347047766996}?text=${message}`;
+            
+            if(name && date) {
+                window.open(whatsappURL, '_blank').focus();
+            } else {
+                alert("Please fill in all details.");
+            }
+        }
+    </script>
+</body>
+</html>

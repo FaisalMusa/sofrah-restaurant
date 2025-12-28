@@ -3,210 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SOFRAH | Cyber-Luxe Dining</title>
-    
+    <title>SOFRAH | V4 Enterprise</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;900&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-
-    <style>
-        :root {
-            --bg-dark: #0a0a0a;
-            --accent: #ffcc00; /* Luxury Gold */
-            --glass: rgba(255, 255, 255, 0.05);
-            --text-main: #ffffff;
-            --text-dim: #a0a0a0;
-            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: 'Inter', -apple-system, sans-serif;
-            overflow-x: hidden;
-        }
-
-        /* Glassmorphism Header */
-        nav {
-            position: fixed;
-            top: 0; width: 100%;
-            padding: 1.5rem;
-            background: rgba(10, 10, 10, 0.8);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--glass);
-        }
-
-        .logo { font-weight: 900; letter-spacing: 4px; color: var(--accent); }
-
-        /* Hero Section with Parallax effect */
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=1920&q=80');
-            background-size: cover;
-            background-position: center;
-            text-align: center;
-        }
-
-        .hero h1 { font-size: clamp(3rem, 10vw, 6rem); text-transform: uppercase; margin-bottom: 1rem; }
-
-        /* Modern Grid System */
-        .container { max-width: 1200px; margin: 4rem auto; padding: 2rem; }
-
-        .filter-tabs {
-            display: flex;
-            justify-content: center;
-            gap: 1rem;
-            margin-bottom: 3rem;
-            flex-wrap: wrap;
-        }
-
-        .tab {
-            padding: 0.8rem 2rem;
-            border: 1px solid var(--accent);
-            color: var(--accent);
-            cursor: pointer;
-            transition: var(--transition);
-            background: transparent;
-            text-transform: uppercase;
-            font-weight: bold;
-        }
-
-        .tab.active, .tab:hover {
-            background: var(--accent);
-            color: black;
-        }
-
-        .menu-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .menu-card {
-            background: var(--glass);
-            border: 1px solid rgba(255,255,255,0.1);
-            border-radius: 15px;
-            overflow: hidden;
-            transition: var(--transition);
-        }
-
-        .menu-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--accent);
-        }
-
-        .card-img { height: 200px; background: #222; overflow: hidden; }
-        .card-img img { width: 100%; height: 100%; object-fit: cover; }
-
-        .card-content { padding: 1.5rem; }
-        .card-price { color: var(--accent); font-weight: bold; font-size: 1.2rem; }
-
-        /* Form Styling */
-        .booking-section { background: var(--glass); padding: 4rem 2rem; border-radius: 30px; margin-top: 5rem; }
-        input, select { 
-            width: 100%; background: rgba(255,255,255,0.05); border: 1px solid #444; 
-            padding: 1rem; color: white; margin-bottom: 1rem; border-radius: 8px;
-        }
-
-        @media (max-width: 768px) {
-            .hero h1 { font-size: 3rem; }
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <nav>
-        <div class="logo">SOFRAH</div>
-        <div>MENU | BOOK | CONTACT</div>
+    <div class="custom-cursor"></div>
+
+    <nav id="navbar">
+        <div class="logo">SOFRAH<span>.</span></div>
+        <ul class="nav-links">
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#story">Chef</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="cart-trigger" onclick="toggleCart()">
+            <i class="fas fa-shopping-bag"></i>
+            <span id="cart-count">0</span>
+        </div>
     </nav>
 
-    <section class="hero" data-aos="zoom-out">
-        <h1 data-aos="fade-up" data-aos-delay="300">Fusion Redefined</h1>
-        <p data-aos="fade-up" data-aos-delay="500">The Silicon Valley of Gastronomy</p>
+    <section id="menu" class="section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Interactive Menu</h2>
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterMenu('all')">All</button>
+                <button class="filter-btn" onclick="filterMenu('Appetizers')">Appetizers</button>
+                <button class="filter-btn" onclick="filterMenu('Mains')">Mains</button>
+                <button class="filter-btn" onclick="filterMenu('Drinks')">Drinks</button>
+            </div>
+            <div class="menu-grid" id="menu-container">
+                </div>
+        </div>
     </section>
 
-    <div class="container">
-        <div class="filter-tabs" data-aos="fade-up">
-            <button class="tab active" onclick="filterMenu('all')">All</button>
-            <button class="tab" onclick="filterMenu('mains')">Mains</button>
-            <button class="tab" onclick="filterMenu('drinks')">Drinks</button>
+    <div id="cart-sidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Order</h3>
+            <span class="close-cart" onclick="toggleCart()">×</span>
         </div>
-
-        <div class="menu-grid" id="menuGrid">
-            </div>
-
-        <section class="booking-section" data-aos="flip-up">
-            <h2 style="margin-bottom: 2rem; text-align: center;">Secure Your Table</h2>
-            <div style="max-width: 600px; margin: 0 auto;">
-                <input type="text" id="name" placeholder="Full Name">
-                <input type="date" id="date">
-                <select id="guests">
-                    <option value="2">Table for 2</option>
-                    <option value="4">Table for 4</option>
-                    <option value="VIP">VIP Lounge (10+)</option>
-                </select>
-                <button style="background: var(--accent); color: black; font-weight: bold; width: 100%; padding: 1rem; border: none; cursor: pointer;" onclick="sendBooking()">CONFIRM VIA WHATSAPP</button>
-            </div>
-        </section>
+        <div id="cart-items"></div>
+        <div class="cart-footer">
+            <button class="checkout-btn">Checkout Now</button>
+        </div>
     </div>
 
-    <script>
-        // Initializing AOS
-        AOS.init({ duration: 1000, once: true });
-
-        // Data Structure
-        const menuItems = [
-            { name: "Cyber Steak", category: "mains", price: "$45", img: "https://images.unsplash.com/photo-1546241072-48010ad28c2c?auto=format&fit=crop&w=400&q=80" },
-            { name: "Neon Sushi", category: "mains", price: "$32", img: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=400&q=80" },
-            { name: "Liquid Gold Cocktail", category: "drinks", price: "$18", img: "https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=400&q=80" }
-        ];
-
-        function displayMenu(items) {
-            const grid = document.getElementById('menuGrid');
-            grid.innerHTML = items.map(item => `
-                <div class="menu-card" data-aos="fade-up">
-                    <div class="card-img"><img src="${item.img}" alt="${item.name}"></div>
-                    <div class="card-content">
-                        <h3>${item.name}</h3>
-                        <p class="card-price">${item.price}</p>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function filterMenu(cat) {
-            if(cat === 'all') {
-                displayMenu(menuItems);
-            } else {
-                const filtered = menuItems.filter(item => item.category === cat);
-                displayMenu(filtered);
-            }
-            // Toggle active class on buttons
-            document.querySelectorAll('.tab').forEach(btn => {
-                btn.classList.toggle('active', btn.innerText.toLowerCase() === cat);
-            });
-        }
-
-        function sendBooking() {
-            const name = document.getElementById('name').value;
-            const date = document.getElementById('date').value;
-            const guests = document.getElementById('guests').value;
-            const myNumber = "234XXXXXXXXXX"; 
-            const message = `🚀 *New Booking for Sofrah*%0A*Name:* ${name}%0A*Date:* ${date}%0A*Table:* ${guests}`;
-            window.open(`https://wa.me/${myNumber}?text=${message}`, '_blank');
-        }
-
-        // Initialize
-        displayMenu(menuItems);
-    </script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>

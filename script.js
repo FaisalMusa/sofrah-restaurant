@@ -1,65 +1,54 @@
-// Initialize AOS
-AOS.init({ duration: 1000, once: true });
+// 1. DATA: The "Backend" simulator
+const menuItems = [
+    { id: 1, name: "Wagyu Sliders", category: "Appetizers", price: 45, tags: "🌶️" },
+    { id: 2, name: "Truffle Pasta", category: "Mains", price: 65, tags: "🌱" },
+    { id: 3, name: "Gold Leaf Cake", category: "Desserts", price: 30, tags: "🥜" },
+    { id: 4, name: "Smoked Old Fashioned", category: "Drinks", price: 22, tags: "" }
+];
 
-// 1. Preloader Logic
-window.addEventListener('load', () => {
-    const preloader = document.getElementById('preloader');
-    setTimeout(() => {
-        preloader.style.opacity = '0';
-        setTimeout(() => preloader.style.display = 'none', 500);
-    }, 1500);
+let cart = [];
+
+// 2. CUSTOM CURSOR LOGIC
+const cursor = document.querySelector('.custom-cursor');
+document.addEventListener('mousemove', (e) => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
 });
 
-// 2. Navbar Scroll Effect
-window.addEventListener('scroll', () => {
-    const nav = document.getElementById('navbar');
-    if (window.scrollY > 50) {
-        nav.classList.add('scrolled');
-    } else {
-        nav.classList.remove('scrolled');
-    }
-});
-
-// 3. Automatic Hero Slideshow
-let currentSlide = 0;
-const slides = document.querySelectorAll('.slide');
-
-function nextSlide() {
-    slides[currentSlide].classList.remove('active');
-    currentSlide = (currentSlide + 1) % slides.length;
-    slides[currentSlide].classList.add('active');
+// 3. RENDER MENU
+function filterMenu(category) {
+    const container = document.getElementById('menu-container');
+    const filtered = category === 'all' ? menuItems : menuItems.filter(i => i.category === category);
+    
+    container.innerHTML = filtered.map(item => `
+        <div class="menu-card" data-aos="fade-up">
+            <span>${item.tags}</span>
+            <h3>${item.name}</h3>
+            <p>$${item.price}</p>
+            <button onclick="addToCart(${item.id})" style="margin-top:10px; padding:5px 15px; background:var(--accent); border:none; border-radius:5px;">Add to Cart</button>
+        </div>
+    `).join('');
 }
 
-setInterval(nextSlide, 5000); // Runs every 5 seconds
+// 4. CART LOGIC
+function addToCart(id) {
+    const item = menuItems.find(i => i.id === id);
+    cart.push(item);
+    document.getElementById('cart-count').innerText = cart.length;
+    renderCart();
+}
 
-// 4. Advanced Booking Logic & WhatsApp Redirect
-const bookingForm = document.getElementById('bookingForm');
+function toggleCart() {
+    document.getElementById('cart-sidebar').classList.toggle('open');
+}
 
-bookingForm.addEventListener('submit', (e) => {
-    e.preventDefault();
-    
-    const name = document.getElementById('name').value;
-    const phone = document.getElementById('phone').value;
-    const date = document.getElementById('date').value;
+function renderCart() {
+    const cartItems = document.getElementById('cart-items');
+    cartItems.innerHTML = cart.map(item => `<div class="cart-item">${item.name} - $${item.price}</div>`).join('');
+}
 
-    // Validation: Date cannot be in the past
-    const selectedDate = new Date(date);
-    const today = new Date();
-    today.setHours(0,0,0,0);
-
-    if (selectedDate < today) {
-        alert("Please select a future date. Time travel isn't on the menu yet!");
-        return;
-    }
-
-    // Phone Validation (Basic)
-    if (phone.length < 10) {
-        alert("Please enter a valid phone number.");
-        return;
-    }
-
-    // Redirect to WhatsApp
-    const myNumber = "234XXXXXXXXXX"; // Replace with your number
-    const message = `✨ *SOFRAH ELITE BOOKING* ✨%0A%0A*Guest:* ${name}%0A*Phone:* ${phone}%0A*Date:* ${date}%0A%0A_Please confirm my table._`;
-    window.open(`https://wa.me/${myNumber}?text=${message}`, '_blank');
-});
+// Initialize
+window.onload = () => {
+    filterMenu('all');
+    AOS.init();
+};
